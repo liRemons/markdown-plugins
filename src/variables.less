@@ -25,6 +25,13 @@
   /* ── 圆角 ── */
   --markdown-plugin-radius-sm: 3px;
   --markdown-plugin-radius-base: 8px;
+
+  /* ── 容器卡片（plugin-container 等 wrapTags 直出容器） ──
+     独立于 --markdown-plugin-color-bg-card（那是毛玻璃半透明），
+     这里给不透明底色，保证卡片在正文底色上有层次 */
+  --markdown-plugin-color-container-bg: #fff;
+  --markdown-plugin-color-container-border: #e5e6eb;
+  --markdown-plugin-color-container-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 /* ===== 深色主题 ===== */
@@ -46,6 +53,10 @@
 
   --markdown-plugin-radius-sm: 3px;
   --markdown-plugin-radius-base: 8px;
+
+  --markdown-plugin-color-container-bg: #1e2235;
+  --markdown-plugin-color-container-border: #3d4258;
+  --markdown-plugin-color-container-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 .markdown-plugin-circle {
@@ -69,7 +80,8 @@
 
   &:hover {
     box-shadow: var(--markdown-plugin-shadow-md) !important;
-    border-color: var(--color-border-dark);
+    /* 宿主变量缺省时回落到本包边框色，避免 var() 失效导致描边变成 currentColor */
+    border-color: var(--color-border-dark, var(--markdown-plugin-color-border));
   }
 
   img {

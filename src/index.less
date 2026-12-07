@@ -11,16 +11,17 @@
 
 /* plugin-container 自定义容器（编辑器 wrapTags 直出 HTML，非插件挂载产物）：
    卡片化外观 + collapsed 收起态（.circle 折叠按钮由使用方 JS 注入，如 website_pages）。
-   主题变量由宿主页面提供，这里给出亮色兜底值 */
+   配色优先用宿主页面变量（--color-*，website_pages 那套），
+   缺省回落到本包主题变量，保证编辑器等无宿主变量的场景也能跟随深浅主题 */
 plugin-container {
     margin-bottom: 14px;
     display: block;
-    box-shadow: var(--shadow-md, 0 2px 8px rgba(0, 0, 0, 0.15)) !important;
-    border: 1px solid var(--color-border, #e5e6eb);
+    box-shadow: var(--shadow-md, var(--markdown-plugin-color-container-shadow)) !important;
+    border: 1px solid var(--color-border, var(--markdown-plugin-color-container-border));
     padding: 10px;
     padding-top: 0;
     border-radius: var(--radius-base, 8px);
-    background-color: var(--color-bg-card, #fff);
+    background-color: var(--color-bg-card, var(--markdown-plugin-color-container-bg));
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     position: relative;
@@ -36,7 +37,7 @@ plugin-container {
             left: 0;
             right: 0;
             height: 30px;
-            background: linear-gradient(transparent, var(--color-bg-white, #fff));
+            background: linear-gradient(transparent, var(--color-bg-white, var(--markdown-plugin-color-container-bg)));
             pointer-events: none;
         }
     }
