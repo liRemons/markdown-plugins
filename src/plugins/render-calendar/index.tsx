@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Calendar, type TodoRange, type DailySchedule } from 'remons-calendar';
+import { Calendar, type DailyTodo, type ScheduleRange } from 'remons-calendar';
 import { createContainerComponent } from '../../utils/parse-container-config';
 import { typeToIcon } from '../../utils/type-to-icon';
 import { getConfig, log, type CalendarIconConfig } from '../../config';
@@ -11,11 +11,11 @@ interface CalendarProps {
    * 待办列表,markdown 里直接以数组字面量书写即可:
    * `:::calendar\n{ todos: [{...}], schedules: [{...}] }\n:::`
    */
-  todos?: TodoRange[];
-  schedules?: DailySchedule[];
+  todos?: DailyTodo[];
+  schedules?: ScheduleRange[];
   /**
-   * 日程可用图标表(容器级),优先于全局 `configure({ calendarIcons })`。
-   * `schedules[].icon` 按 `key` 在此表里查找。未传时依优先级回退。
+   * 待办可用图标表(容器级),优先于全局 `configure({ calendarIcons })`。
+   * `todos[].icon` 按 `key` 在此表里查找。未传时依优先级回退。
    */
   icons?: CalendarIconConfig[];
   /**
@@ -45,8 +45,8 @@ function toIconItems(configs: CalendarIconConfig[]) {
 }
 
 interface ResolvedData {
-  todos: TodoRange[];
-  schedules: DailySchedule[];
+  todos: DailyTodo[];
+  schedules: ScheduleRange[];
 }
 
 /**
@@ -75,8 +75,8 @@ function resolveCalendarData({ todos, schedules, value }: CalendarProps): Resolv
 
   // v1 value 里的数据不受编译期校验,按字段契约强转成包导出的真实类型。
   return {
-    todos: (Array.isArray(parsed?.todos) ? parsed!.todos : []) as TodoRange[],
-    schedules: (Array.isArray(parsed?.schedules) ? parsed!.schedules : []) as DailySchedule[],
+    todos: (Array.isArray(parsed?.todos) ? parsed!.todos : []) as DailyTodo[],
+    schedules: (Array.isArray(parsed?.schedules) ? parsed!.schedules : []) as ScheduleRange[],
   };
 }
 

@@ -11,7 +11,7 @@ import { DEFAULT_ICONS } from './default-icons';
 
 /** 日历插件的图标配置项:type(本库 iconfont) 与 emoji(直接透传) 二选一 */
 export interface CalendarIconConfig {
-  /** 唯一 key,schedules[].icon 通过它引用图标 */
+  /** 唯一 key,todos[].icon 通过它引用图标 */
   key: string;
   /** 展示提示文案(缺省用 key) */
   tip?: string;

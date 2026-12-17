@@ -213,17 +213,17 @@ configure({
 
 ### 5. 日历 (calendar)
 
-数据直接透传给 [`remons-calendar`](https://www.npmjs.com/package/remons-calendar) 的 `Calendar` 组件，字段与其 `TodoRange` / `DailySchedule` 类型对齐：
+数据直接透传给 [`remons-calendar`](https://www.npmjs.com/package/remons-calendar) 的 `Calendar` 组件，字段与其 `DailyTodo` / `ScheduleRange` 类型对齐（`remons-calendar@2.x` 数据模型，不兼容旧版数据）：
 
 ```markdown
 :::calendar
 {
   todos: [
-    { id: 't1', name: '北京行程', start: '2026-10-01', end: '2026-10-03', color: '#1677ff' }
+    { id: 't1', icon: 'hotel', date: '2026-10-01', name: '酒店办理入住', startTime: '10:30' },
+    { id: 't2', icon: 'attraction', date: '2026-10-02', name: '故宫深度游', startTime: '14:00', endTime: '17:00' }
   ],
   schedules: [
-    { id: 's1', icon: 'hotel', date: '2026-10-01', name: '酒店办理入住', startTime: '10:30' },
-    { id: 's2', icon: 'attraction', date: '2026-10-02', name: '故宫深度游', startTime: '14:00', endTime: '17:00' }
+    { id: 's1', name: '北京行程', start: '2026-10-01', end: '2026-10-03', color: '#1677ff' }
   ]
 }
 :::
@@ -231,9 +231,11 @@ configure({
 
 | 属性 | 类型 | 必填 | 说明 |
 |------|------|------|------|
-| todos | `TodoRange[]` | 否 | 待办横条（日期范围）：`id` / `name` / `start` / `end` / `color` 必填，`startTime` / `endTime`(`HH:mm`) 可选 |
-| schedules | `DailySchedule[]` | 否 | 单日日程：`id` / `icon` / `date` / `name` 必填，`startTime` / `endTime`(`HH:mm`) 可选 |
-| icons | `IconConfig[]` | 否 | 自定义图标表，缺省用内置的 `hotel` / `attraction` / `transport` / `food`。每项：`key`（必填）、`tip`、`type`（本库 iconfont 图标）、`emoji`（直接透传文本/emoji） |
+| todos | `DailyTodo[]` | 否 | 单日待办：`id` / `date` / `name` 必填，`icon` / `startTime` / `endTime`(`HH:mm`) / `customFields` 可选 |
+| schedules | `ScheduleRange[]` | 否 | 跨天日程：`id` / `name` / `start` / `end` / `color` 必填，`startTime` / `endTime`(`HH:mm`) / `customFields` 可选 |
+| icons | `IconConfig[]` | 否 | 待办可用图标表，缺省用内置的 `hotel` / `attraction` / `transport` / `food`。每项：`key`（必填）、`tip`、`type`（本库 iconfont 图标）、`emoji`（直接透传文本/emoji） |
+
+自定义字段 `customFields` 每项为 `{ label, value, showOutside? }`，`showOutside: true` 时会直接展示在日历外侧（横条/日期格/详情列表），否则仅在编辑弹窗与 hover 提示中展示。
 
 自定义图标示例（`type` 走 iconfont、`emoji` 直接用字符）：
 
@@ -244,15 +246,18 @@ configure({
     { key: 'stay', type: 'hotel', tip: '住宿' },
     { key: 'food', emoji: '🍜', tip: '美食' }
   ],
+  todos: [
+    { id: 't1', icon: 'stay', date: '2026-10-01', name: '酒店入住' },
+    { id: 't2', icon: 'food', date: '2026-10-02', name: 'Local小吃' }
+  ],
   schedules: [
-    { id: 's1', icon: 'stay', date: '2026-10-01', name: '酒店入住' },
-    { id: 's2', icon: 'food', date: '2026-10-02', name: 'Local小吃' }
+    { id: 's1', name: '北京行程', start: '2026-10-01', end: '2026-10-03', color: '#1677ff' }
   ]
 }
 :::
 ```
 
-> `schedules[].icon` 是图标 **key**（非 emoji），`remons-calendar` 会按 key 在图标表里查找对应图标与 tip；未命中的 key 不渲染图标。
+> `todos[].icon` 是图标 **key**（非 emoji），`remons-calendar` 会按 key 在图标表里查找对应图标与 tip；未命中的 key 不渲染图标。
 > `isPreview` 写死为 `true`，日历为只读展示，禁用新增/编辑。
 
 **图标表三级优先级**（从高到低）：

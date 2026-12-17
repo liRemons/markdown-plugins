@@ -1,6 +1,6 @@
 {
   "name": "remons-markdown-plugins",
-  "version": "2.0.0-beta.7",
+  "version": "2.0.0-beta.8",
   "description": "Markdown-it container plugins with React components",
   "type": "module",
   "repository": {
@@ -43,7 +43,7 @@
   "dependencies": {
     "json5": "^2.2.3",
     "markdown-it-container": "^4.0.0",
-    "remons-calendar": "^1.0.0-beta.9",
+    "remons-calendar": "^2.0.0",
     "remons-render-markdown": "^2.1.1"
   },
   "peerDependencies": {

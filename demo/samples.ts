@@ -34,24 +34,24 @@ export const SAMPLES: Record<string, string> = {
 :::calendar
 {
   todos: [
-    { id: 't1', name: '北京行程', start: '2026-10-01', end: '2026-10-03', color: '#1677ff' }
+    { id: 't1', icon: 'transport', date: '2026-10-01', name: '抵达北京南站', startTime: '09:00' },
+    { id: 't2', icon: 'hotel', date: '2026-10-01', name: '酒店办理入住', startTime: '10:30' },
+    { id: 't3', icon: 'attraction', date: '2026-10-02', name: '故宫深度游', startTime: '14:00', endTime: '17:00', customFields: [{ label: '门票', value: '已预约', showOutside: true }] }
   ],
   schedules: [
-    { id: 's1', icon: 'transport', date: '2026-10-01', name: '抵达北京南站', startTime: '09:00' },
-    { id: 's2', icon: 'hotel', date: '2026-10-01', name: '酒店办理入住', startTime: '10:30' },
-    { id: 's3', icon: 'attraction', date: '2026-10-02', name: '故宫深度游', startTime: '14:00', endTime: '17:00' }
+    { id: 's1', name: '北京行程', start: '2026-10-01', end: '2026-10-03', color: '#1677ff' }
   ]
 }
 :::
 `.trim(),
 
-  // v1 旧写法:整段 JSON 字符串塞进 `value`，验证向后兼容。
+  // v1 旧写法:整段 JSON 字符串塞进 `value`，验证包装兼容（数据需为当前模型）。
   calendarLegacy: /*html*/ `
 :::calendar
-{ value: '{"todos":[{"id":"t1","name":"洛阳","start":"2026-09-27","end":"2026-09-30","color":"#1677ff"}],"schedules":[{"id":"s1","icon":"hotel","date":"2026-09-27","name":"洛阳"}]}' }
+{ value: '{"todos":[{"id":"t1","icon":"hotel","date":"2026-09-27","name":"洛阳"}],"schedules":[{"id":"s1","name":"洛阳行程","start":"2026-09-27","end":"2026-09-30","color":"#1677ff"}]}' }
 :::
 
-> 上方为 v1 存量格式（value 字符串包装），新版仍会自动 JSON.parse 兼容；新内容请用顶层数组写法。
+> 上方为 v1 的 `value` 字符串包装格式，新版仍会自动 JSON.parse 兼容；新内容请用顶层数组写法。
 `.trim(),
 
   // 外部传入自定义图标表:type 走 iconfont，emoji 直接当文本图标。
@@ -63,16 +63,16 @@ export const SAMPLES: Record<string, string> = {
     { key: 'fun', emoji: '🎢', tip: '玩乐' }
   ],
   todos: [
-    { id: 't1', name: '上海行程', start: '2026-10-01', end: '2026-10-02', color: '#fa8c16' }
+    { id: 't1', icon: 'stay', date: '2026-10-01', name: '外滩酒店入住', startTime: '14:00' },
+    { id: 't2', icon: 'fun', date: '2026-10-01', name: '迪士尼乐园', startTime: '09:00', endTime: '20:00' }
   ],
   schedules: [
-    { id: 's1', icon: 'stay', date: '2026-10-01', name: '外滩酒店入住', startTime: '14:00' },
-    { id: 's2', icon: 'fun', date: '2026-10-01', name: '迪士尼乐园', startTime: '09:00', endTime: '20:00' }
+    { id: 's1', name: '上海行程', start: '2026-10-01', end: '2026-10-02', color: '#fa8c16' }
   ]
 }
 :::
 
-> icons 字段覆盖了内置默认表，日程只能引用 stay / fun 两个 key（之前的 hotel/transport 在此例中不再可用）。
+> icons 字段覆盖了内置默认表，待办只能引用 stay / fun 两个 key（之前的 hotel/transport 在此例中不再可用）。
 `.trim(),
 
   shareCode: /*html*/ `
